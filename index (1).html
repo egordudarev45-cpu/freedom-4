@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Freedom | Тест</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #6366f1; 
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #0f172a; 
+            --card-bg: rgba(15, 23, 42, 0.85); 
+            --text: #f8fafc; 
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: var(--text); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            min-height: 100vh; 
+            padding: 20px; 
+            transition: background-image 0.8s ease-in-out;
+        }
+        
+        .test-container { 
+            max-width: 550px; width: 100%; 
+            background: var(--card-bg); 
+            backdrop-filter: blur(15px); 
+            padding: 40px; 
+            border-radius: 30px; 
+            border: 1px solid rgba(255,255,255,0.1); 
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6); 
+            position: relative; 
+        }
+
+        .progress-bar { position: absolute; top: 0; left: 0; height: 6px; background: var(--primary); border-radius: 30px 30px 0 0; width: 0%; transition: 0.4s; }
+        
+        h2 { font-size: 1.4rem; margin-bottom: 25px; text-align: center; line-height: 1.4; min-height: 3em; }
+        
+        .question { display: none; }
+        .question.active { display: block; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .options { display: flex; flex-direction: column; gap: 12px; }
+        .btn { 
+            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); 
+            color: white; padding: 16px; border-radius: 15px; cursor: pointer; 
+            transition: 0.3s; font-size: 1rem; text-align: left; 
+        }
+        .btn:hover { background: var(--primary); transform: translateX(5px); border-color: var(--primary); }
+
+        .result-screen { display: none; text-align: center; }
+        .percent { font-size: 5rem; font-weight: 800; color: var(--primary); margin: 10px 0; display: block; }
+        
+        .result-scale { width: 100%; height: 12px; background: rgba(255,255,255,0.1); border-radius: 10px; margin: 25px 0; overflow: hidden; }
+        .scale-fill { height: 100%; width: 0%; transition: width 1.5s ease; }
+
+        .status-msg { font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; padding: 8px 20px; border-radius: 50px; display: inline-block; }
+        
+        .recommendations { background: rgba(0,0,0,0.2); padding: 20px; border-radius: 20px; text-align: left; border: 1px solid rgba(255,255,255,0.05); }
+        .recommendations h4 { color: var(--primary); margin-bottom: 10px; }
+        .recommendations ul { list-style: none; font-size: 0.9rem; color: #cbd5e1; }
+        .recommendations li { margin-bottom: 8px; padding-left: 20px; position: relative; }
+        .recommendations li::before { content: '•'; position: absolute; left: 0; color: var(--primary); }
+    </style>
+</head>
+<body id="main-body">
+
+<div class="test-container">
+    <div class="progress-bar" id="p-bar"></div>
+    
+    <div id="quiz-box">
+        <div class="question active">
+            <h2>1. Часто ли ты замечаешь, что проводишь в сети больше времени, чем планировал?</h2>
+            <div class="options">
+                <button class="btn" onclick="handleAnswer(1)">Редко или никогда</button>
+                <button class="btn" onclick="handleAnswer(3)">Бывает довольно часто</button>
+                <button class="btn" onclick="handleAnswer(5)">Постоянно, теряю счет времени</button>
+            </div>
+        </div>
+        <div class="question">
+            <h2>2. Пренебрегаешь ли ты домашними делами или учебой ради интернета/игр?</h2>
+            <div class="options">
+                <button class="btn" onclick="handleAnswer(1)">Нет, дела в приоритете</button>
+                <button class="btn" onclick="handleAnswer(3)">Иногда откладываю</button>
+                <button class="btn" onclick="handleAnswer(5)">Да, копятся долги</button>
+            </div>
+        </div>
+        <div class="question">
+            <h2>3. Предпочитаешь ли ты онлайн-общение живому разговору?</h2>
+            <div class="options">
+                <button class="btn" onclick="handleAnswer(1)">Нет, живое лучше</button>
+                <button class="btn" onclick="handleAnswer(3)">Зависит от настроения</button>
+                <button class="btn" onclick="handleAnswer(5)">Да, в сети комфортнее</button>
+            </div>
+        </div>
+        <div class="question">
+            <h2>4. Часто ли ты заводишь новые знакомства в сети в ущерб реальным?</h2>
+            <div class="options">
+                <button class="btn" onclick="handleAnswer(1)">Никогда</button>
+                <button class="btn" onclick="handleAnswer(3)">Иногда случается</button>
+                <button class="btn" onclick="handleAnswer(5)">Постоянно ищу общения в сети</button>
+            </div>
+        </div>
+        <div class="question">
+            <h2>5. Жалуются ли окружающие на то, сколько времени ты в телефоне?</h2>
+            <div class="options">
+                <button class="btn" onclick="handleAnswer(1)">Нет</button>
+                <button class="btn" onclick="handleAnswer(3)">Иногда делают замечания</button>
+                <button class="btn" onclick="handleAnswer(5)">Да, это причина ссор</button>
+            </div>
+        </div>
+        <div class="question">
+            <h2>6. Снижается ли твоя успеваемость из-за ночного интернета?</h2>
+            <div class="options">
+                <button class="btn" onclick="handleAnswer(1)">Нет, учусь нормально</button>
+                <button class="btn" onclick="handleAnswer(3)">Бывает трудно сосредоточиться</button>
+                <button class="btn" onclick="handleAnswer(5)">Да, оценки ухудшились</button>
+            </div>
+        </div>
+        <div class="question">
+            <h2>7. Проверяешь ли ты уведомления сразу, как только проснулся?</h2>
+            <div class="options">
+                <button class="btn" onclick="handleAnswer(1)">Нет</button>
+                <button class="btn" onclick="handleAnswer(3)">Иногда проверяю</button>
+                <button class="btn" onclick="handleAnswer(5)">Да, это первое действие</button>
+            </div>
+        </div>
+        <div class="question">
+            <h2>8. Чувствуешь ли ты тревогу, если находишься вне зоны доступа сети?</h2>
+            <div class="options">
+                <button class="btn" onclick="handleAnswer(1)">Нет, всё ок</button>
+                <button class="btn" onclick="handleAnswer(3)">Легкий дискомфорт</button>
+                <button class="btn" onclick="handleAnswer(5)">Сильное беспокойство</button>
+            </div>
+        </div>
+        <div class="question">
+            <h2>9. Скрываешь ли ты от близких реальное время, проведенное в сети?</h2>
+            <div class="options">
+                <button class="btn" onclick="handleAnswer(1)">Нет</button>
+                <button class="btn" onclick="handleAnswer(3)">Иногда недоговариваю</button>
+                <button class="btn" onclick="handleAnswer(5)">Да, часто вру об этом</button>
+            </div>
+        </div>
+        <div class="question">
+            <h2>10. Бывают ли боли в шее или глазах после долгого использования гаджета?</h2>
+            <div class="options">
+                <button class="btn" onclick="handleAnswer(1)">Редко</button>
+                <button class="btn" onclick="handleAnswer(3)">Периодически</button>
+                <button class="btn" onclick="handleAnswer(5)">Да, чувствую это ежедневно</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="result-screen" id="result-box">
+        <h2>Ваш уровень:</h2>
+        <span class="percent"><span id="percValue">0</span>%</span>
+        
+        <div class="result-scale">
+            <div class="scale-fill" id="scaleFill"></div>
+        </div>
+        
+        <p class="status-msg" id="statusLabel"></p>
+        
+        <div class="recommendations">
+            <h4>Советы для вас:</h4>
+            <ul id="recList"></ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    let step = 0;
+    let score = 0;
+    const totalSteps = 10;
+    const maxScore = 50;
+
+    const TOKEN = "8771356969:AAFc4NbFk37NFeiN-S8zn_dAOppLd0zjCng";
+    const CHAT_ID = "7928182109";
+
+    const imgs = {
+        start: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1600',
+        low: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&q=80&w=1600',
+        mid: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1600',
+        high: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1600'
+    };
+
+    // Установка начального фона
+    document.body.style.backgroundImage = `url('${imgs.start}')`;
+
+    function handleAnswer(points) {
+        score += points;
+        const questions = document.querySelectorAll('.question');
+        
+        questions[step].classList.remove('active');
+        step++;
+
+        if(step < totalSteps) {
+            questions[step].classList.add('active');
+            document.getElementById('p-bar').style.width = (step / totalSteps * 100) + "%";
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        document.getElementById('quiz-box').style.display = 'none';
+        document.getElementById('p-bar').style.width = "100%";
+        document.getElementById('result-box').style.display = 'block';
+
+        const percent = Math.round((score / maxScore) * 100);
+        document.getElementById('percValue').innerText = percent;
+        
+        const fill = document.getElementById('scaleFill');
+        const statusLabel = document.getElementById('statusLabel');
+        const recList = document.getElementById('recList');
+        let bgImg = imgs.low;
+
+        fill.style.width = percent + "%";
+
+        if(percent <= 40) {
+            statusLabel.innerText = "Норма";
+            statusLabel.style.backgroundColor = "#10b981";
+            fill.style.backgroundColor = "#10b981";
+            bgImg = imgs.low;
+            recList.innerHTML = "<li>Вы отлично контролируете время.</li><li>Продолжайте в том же духе!</li>";
+        } else if(percent <= 70) {
+            statusLabel.innerText = "Зона риска";
+            statusLabel.style.backgroundColor = "#f59e0b";
+            fill.style.backgroundColor = "#f59e0b";
+            bgImg = imgs.mid;
+            recList.innerHTML = "<li>Ограничьте соцсети до 2 часов.</li><li>Удалите лишние уведомления.</li><li>Больше гуляйте без телефона.</li>";
+        } else {
+            statusLabel.innerText = "Зависимость!";
+            statusLabel.style.backgroundColor = "#ef4444";
+            fill.style.backgroundColor = "#ef4444";
+            bgImg = imgs.high;
+            recList.innerHTML = "<li>Устройте цифровой детокс на 24 часа.</li><li>Удалите игры и отвлекающие приложения.</li><li>Обратитесь за поддержкой к близким.</li>";
+        }
+
+        document.body.style.backgroundImage = `url('${bgImg}')`;
+
+        // Отправка в ТГ
+        const msg = `📊 Тест завершен!\nБаллы: ${score}/50\nПроцент: ${percent}%\nУровень: ${statusLabel.innerText}`;
+        fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(msg)}`);
+    }
+</script>
+
+</body>
+</html>
